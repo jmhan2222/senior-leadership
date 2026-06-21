@@ -1,0 +1,122 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #111111;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+               'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Animations ─────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastPop {
+  0%   { opacity: 0; transform: translate(-50%, 14px) scale(0.94); }
+  100% { opacity: 1; transform: translate(-50%, 0)    scale(1);    }
+}
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-8px) rotate(0deg) scale(1); opacity: 1; }
+  80%  { opacity: 0.8; }
+  100% { transform: translateY(105vh) rotate(600deg) scale(0.4); opacity: 0; }
+}
+@keyframes scoreReveal {
+  from { transform: scale(0.4); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+@keyframes streakFlare {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,200,66,0); }
+  50%       { box-shadow: 0 0 14px 3px rgba(245,200,66,0.35); }
+}
+@keyframes greetingIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dotBounce {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.5); }
+}
+
+.anim-fadeInUp    { animation: fadeInUp     0.35s ease both; }
+.anim-fadeIn      { animation: fadeIn       0.28s ease both; }
+.anim-slideRight  { animation: slideInRight 0.3s  ease both; }
+.anim-slideLeft   { animation: slideInLeft  0.3s  ease both; }
+.anim-pulse       { animation: pulse        0.3s  ease both; }
+.anim-scoreReveal { animation: scoreReveal  0.45s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+/* ── Form Elements ──────────────────────── */
+textarea {
+  background: #1a1a1a;
+  border: 1.5px solid #2a2a2a;
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+  -webkit-appearance: none;
+}
+
+textarea:focus {
+  border-color: #F5C842;
+}
+
+textarea::placeholder {
+  color: #383838;
+}
+
+/* ── Buttons ────────────────────────────── */
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.12s, transform 0.1s;
+}
+
+button:active {
+  opacity: 0.82;
+  transform: scale(0.96);
+}
+
+/* ── Scrollbar ──────────────────────────── */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #2a2a2a; border-radius: 2px; }
